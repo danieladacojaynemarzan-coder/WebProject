@@ -139,6 +139,74 @@
       }
     });
 
+    const sidebar = document.querySelector('.sidebar');
+    const header = document.querySelector('.top-header');
+
+    if (sidebar && header) {
+      sidebar.id = sidebar.id || 'primarySidebar';
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'mobile-nav-toggle';
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      toggle.setAttribute('aria-controls', sidebar.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '<span></span><span></span><span></span>';
+      header.insertBefore(toggle, header.firstChild);
+
+      const backdrop = document.createElement('button');
+      backdrop.type = 'button';
+      backdrop.className = 'mobile-nav-backdrop';
+      backdrop.setAttribute('aria-label', 'Close navigation menu');
+      document.body.appendChild(backdrop);
+
+      const closeNavigation = () => {
+        sidebar.classList.remove('is-open');
+        document.body.classList.remove('navigation-open');
+        sidebar.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+      };
+
+      const openNavigation = () => {
+        sidebar.classList.add('is-open');
+        document.body.classList.add('navigation-open');
+        sidebar.removeAttribute('aria-hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close navigation menu');
+      };
+
+      closeNavigation();
+      if (window.innerWidth > 900) {
+        sidebar.removeAttribute('aria-hidden');
+      }
+      toggle.addEventListener('click', () => {
+        if (sidebar.classList.contains('is-open')) {
+          closeNavigation();
+        } else {
+          openNavigation();
+        }
+      });
+      backdrop.addEventListener('click', closeNavigation);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
+          closeNavigation();
+          toggle.focus();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+          sidebar.classList.remove('is-open');
+          document.body.classList.remove('navigation-open');
+          sidebar.removeAttribute('aria-hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+        } else if (!sidebar.classList.contains('is-open')) {
+          sidebar.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+
     // Load header profile across pages (name and avatar)
     try {
       function loadHeaderProfile() {

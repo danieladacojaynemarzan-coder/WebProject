@@ -41,6 +41,7 @@ body {
 
 .LOGIN_BOX {
   width: min(380px, 100%);
+  box-sizing: border-box;
   background: rgba(255, 255, 255, 0.95);
   border-radius: 28px;
   padding: 32px;
@@ -125,4 +126,33 @@ body {
 
 .footer-links a {
   color: #3b61ff;
+}
+
+@media (max-width: 600px) {
+  .BAR {
+    padding: 12px 16px;
+  }
+
+  .LOGO_AND_TEXT {
+    gap: 10px;
+  }
+
+  .STI_LOGO img {
+    width: 76px;
+    height: 48px;
+  }
+
+  .STI_TEXT h1 {
+    font-size: 1rem;
+  }
+
+  .BACKGROUND {
+    min-height: calc(100vh - 72px);
+    padding: 16px;
+  }
+
+  .LOGIN_BOX {
+    width: 100%;
+    padding: 24px 20px;
+  }
 }
